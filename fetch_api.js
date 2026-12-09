@@ -1,9 +1,9 @@
 // TODO: Store the API's base URL in a constant
-const BASE_URL = "https://matthew-dean-brown.github.io/lifechoices_api";
+const baseURL = "https://matthew-dean-brown.github.io/lifechoices_api";
 
 // TODO: Use fetch() with .then() to get all books and log them to the console
 function getAllBooksWithThen() {
-  fetch(BASE_URL)
+  fetch(baseURL)
     .then((response) => {
       if (!response.ok) {
         throw new Error(`Request failed with status ${response.status}`);
@@ -13,6 +13,7 @@ function getAllBooksWithThen() {
     .then((data) => {
       console.log("All books (.then):", data.books);
     })
+    
     .catch((error) => {
       console.error("Could not load the books list right now.", error.message);
     });
@@ -22,7 +23,7 @@ function getAllBooksWithThen() {
 async function getAllBooksAsync() {
   // TODO: Wrap your requests in try...catch and log a friendly error message
   try {
-    const response = await fetch(BASE_URL);
+    const response = await fetch(baseURL);
 
     // TODO: Check response.ok and throw an error if the request fails
     if (!response.ok) {
@@ -41,7 +42,7 @@ async function getAllBooksAsync() {
 // TODO: Check response.ok and throw an error if the request fails (test it with /books/999)
 async function getBookById(id) {
   try {
-    const response = await fetch(BASE_URL);
+    const response = await fetch(baseURL);
 
     if (!response.ok) {
       throw new Error(`Failed to reach API (status ${response.status})`);
@@ -65,8 +66,8 @@ async function getBookById(id) {
 async function getAuthorsAndMembers() {
   try {
     const [authorsResponse, membersResponse] = await Promise.all([
-      fetch(BASE_URL),
-      fetch(BASE_URL),
+      fetch(baseURL),
+      fetch(baseURL),
     ]);
 
     if (!authorsResponse.ok) {
